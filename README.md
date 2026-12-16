@@ -4,7 +4,7 @@ The holding site for Bonehead, a pixel-art card game by Beautiful Distraction. O
 
 ## Release state
 
-Pre-launch: the page says "Coming soon to iPhone & iPad" and has no App Store badge. When the app is live, swap the `.soon` badge for Apple's "Download on the App Store" badge (one per page, from watchpinball.com's assets) linking to `https://apps.apple.com/app/id<ID>`. Don't print a price or version.
+Pre-launch: the page has no App Store badge, and only its link-preview description says "Coming soon to iPhone and iPad" (Paul took the button off, 16 Dec). When the app is live, change that description and put Apple's "Download on the App Store" badge under the words (one per page, from watchpinball.com's assets) linking to `https://apps.apple.com/app/id<ID>`. Don't print a price or version.
 
 ## Assets
 

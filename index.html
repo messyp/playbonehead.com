@@ -48,17 +48,13 @@ h1,p{margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .px{image-rendering:pixelated;image-rendering:crisp-edges}
 
-/* Hero: one screen, wordmark centre stage, cards drifting past at different depths. */
-.hero{position:relative;isolation:isolate;display:grid;place-items:center;padding:clamp(120px,16vh,170px) var(--gr) clamp(120px,16vh,170px) var(--gl);overflow:hidden}
+/* Hero: the wordmark centre stage, cards drifting past at different depths, and the film straight after. */
+.hero{position:relative;isolation:isolate;display:grid;place-items:center;padding:clamp(44px,7vh,76px) var(--gr) clamp(30px,4.5vh,48px) var(--gl)}
 .stack{position:relative;z-index:2;display:grid;justify-items:center;gap:clamp(20px,3.2vh,30px);text-align:center;width:100%;max-width:720px}
 h1{width:100%;display:grid;justify-items:center}
 .wordmark{width:min(708px,100%);height:auto;filter:drop-shadow(0 10px 0 rgb(7 6 13 / .28))}
 .tag{max-width:24ch;font:600 clamp(22px,3.1vw,32px)/1.15 var(--display);color:var(--bone0);letter-spacing:.01em;text-wrap:balance;text-shadow:0 3px 0 var(--ink0)}
 .sub{max-width:36ch;color:var(--bone2);font-size:clamp(17px,1.6vw,19px);text-wrap:pretty}
-.soon{display:inline-flex;align-items:center;gap:12px;margin-top:6px;padding:14px 22px 12px;
-  font:700 clamp(17px,1.8vw,20px)/1 var(--display);letter-spacing:.04em;color:var(--ink0);
-  background:linear-gradient(var(--gold1),var(--gold2));border:3px solid var(--ink0);border-radius:6px;box-shadow:0 5px 0 var(--ink0),inset 0 -4px 0 var(--gold3);transform:rotate(-1.5deg)}
-.soon img{width:26px;height:auto}
 
 .cards{position:absolute;inset:0;z-index:1;pointer-events:none}
 .card{position:absolute;left:calc(50% + var(--x) * 50%);top:calc(50% + var(--y) * 50%);width:calc(41px * var(--s) * var(--k,1));height:auto;
@@ -68,19 +64,18 @@ h1{width:100%;display:grid;justify-items:center}
 .card.near{filter:drop-shadow(8px 12px 0 rgb(7 6 13 / .38))}
 @keyframes bob{to{transform:translateY(-14px) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
-/* On a phone the near cards sit above and below the words, and the far ones step back. */
+/* On a phone the words run full width, so only the cards above the wordmark stay. */
 @media (max-width:1100px){.cards{--k:.78}}
 @media (max-width:700px){
   .cards{--k:.62}
   .card[data-p]{left:calc(50% + var(--px) * 50%);top:calc(50% + var(--py) * 50%)}
   .card.hide-s{display:none}
-  .soon{gap:9px;padding:12px 15px 10px;font-size:15px;white-space:nowrap}
-  .soon img{width:20px}
+  .hero{padding-top:104px}
 }
 
-/* The promo film, framed like a table in the game */
+/* The promo film */
 .film{position:relative;z-index:2;padding:0 var(--gr) clamp(56px,9vh,96px) var(--gl)}
-.film video{display:block;width:100%;max-width:1100px;height:auto;margin-inline:auto;background:var(--gold1);border:4px solid var(--ink0);border-radius:10px;box-shadow:0 8px 0 var(--ink0)}
+.film video{display:block;width:100%;max-width:1100px;height:auto;margin-inline:auto;background:var(--gold1);border-radius:10px}
 
 footer{position:relative;z-index:2;padding:28px var(--gr) max(28px,env(safe-area-inset-bottom,0px)) var(--gl);border-top:2px solid rgb(7 6 13 / .45);background:rgb(17 15 30 / .55)}
 .foot{max-width:1100px;margin-inline:auto;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
@@ -95,21 +90,20 @@ footer{position:relative;z-index:2;padding:28px var(--gr) max(28px,env(safe-area
 <div class="hero">
   <div class="cards" aria-hidden="true">
     <img class="card px far hide-s" src="assets/img/back.png" alt="" width="41" height="57" style="--x:-.3;--y:-.78;--s:2;--r:14deg;--t:9s">
-    <img class="card px far" src="assets/img/card-6-3.png" alt="" width="41" height="57" style="--x:.5;--y:.82;--s:2.1;--r:-18deg;--t:8s;--d:-3s">
+    <img class="card px far hide-s" src="assets/img/card-6-3.png" alt="" width="41" height="57" style="--x:.5;--y:.82;--s:2.1;--r:-18deg;--t:8s;--d:-3s">
     <img class="card px far hide-s" src="assets/img/card-14-1.png" alt="" width="41" height="57" style="--x:-.62;--y:.02;--s:1.8;--r:-9deg;--t:10s;--d:-5s">
     <img class="card px mid" src="assets/img/card-10-0.png" alt="" width="41" height="57" style="--x:.58;--y:-.74;--s:2.5;--r:-8deg;--t:7s;--d:-2s">
-    <img class="card px mid" src="assets/img/card-9-2.png" alt="" width="41" height="57" style="--x:-.56;--y:.78;--s:2.5;--r:13deg;--t:8s;--d:-4s">
+    <img class="card px mid hide-s" src="assets/img/card-9-2.png" alt="" width="41" height="57" style="--x:-.56;--y:.78;--s:2.5;--r:13deg;--t:8s;--d:-4s">
     <img class="card px mid hide-s" src="assets/img/card-2-0.png" alt="" width="41" height="57" style="--x:.36;--y:.6;--s:2.2;--r:7deg;--t:9s;--d:-1s">
     <img class="card px near" data-p src="assets/img/back.png" alt="" width="41" height="57" style="--x:-.8;--y:-.38;--px:-.55;--py:-.74;--s:3.4;--r:12deg;--t:6s">
     <img class="card px near" data-p src="assets/img/card-13-3.png" alt="" width="41" height="57" style="--x:.8;--y:-.1;--px:.58;--py:-.7;--s:3.6;--r:-10deg;--t:6.5s;--d:-2s">
-    <img class="card px near" data-p src="assets/img/card-8-1.png" alt="" width="41" height="57" style="--x:-.74;--y:.5;--px:-.6;--py:.8;--s:3.2;--r:-7deg;--t:7s;--d:-3s">
-    <img class="card px near" data-p src="assets/img/card-12-2.png" alt="" width="41" height="57" style="--x:.74;--y:.6;--px:.6;--py:.82;--s:3.2;--r:9deg;--t:6s;--d:-1s">
+    <img class="card px near hide-s" src="assets/img/card-8-1.png" alt="" width="41" height="57" style="--x:-.74;--y:.5;--s:3.2;--r:-7deg;--t:7s;--d:-3s">
+    <img class="card px near hide-s" src="assets/img/card-12-2.png" alt="" width="41" height="57" style="--x:.74;--y:.6;--s:3.2;--r:9deg;--t:6s;--d:-1s">
   </div>
   <div class="stack">
     <h1><img class="wordmark px" src="assets/img/wordmark.png" alt="Bonehead" width="177" height="35"></h1>
     <p class="tag">The backpacker card game, dealt by skeletons.</p>
     <p class="sub">Burn the pile, beat the crypt's strangest opponents, and whatever you do, don't be the last one holding cards.</p>
-    <p class="soon"><img class="px" src="assets/img/skull.png" alt="" width="30" height="38">Coming soon to iPhone &amp; iPad</p>
   </div>
 </div>
 <section class="film" aria-label="Bonehead in action">
