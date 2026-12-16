@@ -10,7 +10,7 @@ Pre-launch: the page has no App Store badge, and only its link-preview descripti
 
 - `assets/img`: sprites exported at 1x from the game's own art code (`buildLogo`, `wordmark` in `dist/js/art/logo.js`, `Cards` in `dist/js/art/cards.js`) and scaled up in CSS with `image-rendering: pixelated`. Card files are `card-<rank>-<suit>.png`. Re-export them if the game's art changes.
 - `assets/share.jpg`: the 1200×630 link preview, built from the same sprites.
-- `assets/bonehead-promo.mp4` and `.jpg`: the 16:9 promo film and its still, muted until someone turns the sound on. Made from `~/dev/media/bonehead/promo/bonehead-promo.mp4` (the film is `dev/films/promo` in the Bonehead repo; what to run is in its `appstore/videos.md`). Its end card already says "Available on iPhone and iPad"; Paul chose to put it up before release.
+- `assets/bonehead-promo.mp4` and `.jpg`: the 16:9 promo film and its still, muted until someone turns the sound on. Browsers keep them for four hours, so after replacing either, raise the `?v=` on both in `index.html`. Made from `~/dev/media/bonehead/promo/bonehead-promo.mp4` (the film is `dev/films/promo` in the Bonehead repo; what to run is in its `appstore/videos.md`). Its end card already says "Available on iPhone and iPad"; Paul chose to put it up before release.
 - `assets/favicon.png`, `assets/apple-touch-icon.png`: the game's icon.
 - `assets/beautiful-distraction.png`: the studio badge, as on the other sites.
 - `assets/fonts`: Pixelify Sans and Atkinson Hyperlegible (the dev pages' fonts), under the SIL Open Font License 1.1, self-hosted so the page loads nothing from third parties.
