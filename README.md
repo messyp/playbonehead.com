@@ -1,6 +1,6 @@
 # playbonehead.com
 
-The holding site for Bonehead, a pixel-art card game by Beautiful Distraction. One page of plain HTML with its CSS inline, no build step, and one line of script (it stops the film autoplaying for people who ask for less motion). Hosted on Cloudflare Pages (project `playbonehead-com`, also at playbonehead-com.pages.dev; `playbonehead.com` and `www` are its custom domains), which deploys every push to `main`.
+The holding site for Bonehead, a pixel-art card game by Beautiful Distraction. One page of plain HTML with its CSS inline, no build step, and one short script (the film's sound, pause and full-screen buttons; it also stops the film autoplaying for people who ask for less motion). Hosted on Cloudflare Pages (project `playbonehead-com`, also at playbonehead-com.pages.dev; `playbonehead.com` and `www` are its custom domains), which deploys every push to `main`.
 
 ## Release state
 
