@@ -1,6 +1,6 @@
 # playbonehead.com
 
-The holding site for Bonehead, a pixel-art card game by Beautiful Distraction. One page of plain HTML with its CSS inline, no build step, and one short script (the film's sound, pause and full-screen buttons; it also stops the film autoplaying for people who ask for less motion). Hosted on Cloudflare Pages (project `playbonehead-com`, also at playbonehead-com.pages.dev; `playbonehead.com` and `www` are its custom domains), which deploys every push to `main`.
+The site for Bonehead, a pixel-art card game by Beautiful Distraction. One page of plain HTML with its CSS inline, no build step, and two short scripts: the film's sound, pause and full-screen buttons (which also stop the film autoplaying for people who ask for less motion), and the sections below it rising into view and the crypt's tables turning over on a tap. Hosted on Cloudflare Pages (project `playbonehead-com`, also at playbonehead-com.pages.dev; `playbonehead.com` and `www` are its custom domains), which deploys every push to `main`.
 
 ## Release state
 
@@ -9,6 +9,8 @@ Pre-launch: the page has no App Store badge, and only its link-preview descripti
 ## Assets
 
 - `assets/img`: sprites exported at 1x from the game's own art code (`buildLogo`, `wordmark` in `dist/js/art/logo.js`, `Cards` in `dist/js/art/cards.js`) and scaled up in CSS with `image-rendering: pixelated`. Card files are `card-<rank>-<suit>.png`; `back-void.png` is the card back, The Void (`voidBack`). Re-export them if the game's art changes.
+- `assets/img/cast`: every opponent's portrait at 1x, from each opponent's `paint('idle', 0)` in `dist/js/art/sprites.js`. The crypt section lists the sixteen tables in the game's order (`ROUNDS` in `dist/js/game/rounds.js`), with each rule's line shortened from its rule card (`RULES`). If a table, rule or room changes in the game, change it here too.
+- `assets/shots`: three of the App Store screenshots in the game's dark style (`appstore/iphone-6.9/05` to `07` in the Bonehead repo: the crypt, the Daily Deal, the Pawnbroker), 720 wide, as WebP. The set uploaded to the App Store is the bright `appstore/style-e`; Paul chose the dark one here because it matches the game and this page. The gameplay inside the phones is the same.
 - `assets/share.jpg`: the 1200×630 link preview, built from the same sprites. Raise its `?v=` in `index.html` when it changes, so link previews refetch it.
 - `assets/bonehead-promo.mp4` and `.jpg`: the 16:9 promo film and its still, muted until someone turns the sound on. Browsers keep them for four hours, so after replacing either, raise the `?v=` on both in `index.html`. Made from `~/dev/media/bonehead/promo/bonehead-promo.mp4` (the film is `dev/films/promo` in the Bonehead repo; what to run is in its `appstore/videos.md`). Its end card already says "Available on iPhone and iPad"; Paul chose to put it up before release.
 - `assets/favicon.png`, `assets/apple-touch-icon.png`: the game's icon.
