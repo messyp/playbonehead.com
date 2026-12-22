@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bonehead</title>
-<meta name="description" content="Bonehead is a pixel-art card game: burn the pile, beat the crypt's strangest opponents, and don't be the last one holding cards. Coming soon to iPhone and iPad.">
+<title>Bonehead: the Shithead, Palace &amp; Shed card game, with magic cards</title>
+<meta name="description" content="The card game you know as Shithead, Palace, Shed, Karma or Idiot, dealt by skeletons and played with magic cards. Coming soon to iPhone and iPad.">
 <meta name="theme-color" content="#4a0c42">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -131,6 +131,10 @@ h1{width:100%;display:grid;justify-items:center}
 .step h3{margin:0;font:400 20px/1.1 var(--display);font-size:round(down,clamp(20px,2.2vw,30px),10px);color:var(--bone0);text-transform:uppercase}
 .step p{color:var(--bone2);font-size:17px;max-width:30ch}
 
+/* The game's other names, in a sentence people read: they are what it's searched for by */
+.aka{max-width:58ch;margin:clamp(34px,4vw,48px) auto 0;text-align:center;font:400 20px/1.5 var(--display);color:var(--bone1);text-wrap:balance;text-shadow:0 .1em 0 var(--ink0)}
+.aka b{font-weight:inherit;color:var(--gold1)}
+
 /* The magic cards: a hand of four, each with a foil sweep when you reach for it */
 .hand{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2.4vw,32px);list-style:none;margin:0;padding:0}
 .magic{display:grid;justify-items:center;gap:16px;text-align:center}
@@ -245,6 +249,7 @@ footer{position:relative;z-index:2;padding:28px var(--gr) max(28px,env(safe-area
       <li class="step panel reveal" style="--dl:.1s"><span class="n" aria-hidden="true">2</span><span class="art" aria-hidden="true"><img class="px" src="assets/img/back-void.png" alt="" width="41" height="57" loading="lazy" style="rotate:-14deg;translate:-30px 8px"><img class="px" src="assets/img/back-void.png" alt="" width="41" height="57" loading="lazy" style="rotate:0deg"><img class="px" src="assets/img/back-void.png" alt="" width="41" height="57" loading="lazy" style="rotate:14deg;translate:30px 8px"></span><h3>Can&rsquo;t? Pick up</h3><p>Nothing that beats it? The whole pile comes into your hand.</p></li>
       <li class="step panel reveal" style="--dl:.2s"><span class="n" aria-hidden="true">3</span><span class="art" aria-hidden="true"><img class="px" src="assets/img/skull.png" alt="" width="30" height="38" loading="lazy" style="width:96px"></span><h3>Don&rsquo;t be last</h3><p>Lose all your cards. Whoever is left holding is the Bonehead.</p></li>
     </ol>
+    <p class="aka reveal">You might know it as <b>Shithead</b>, <b>Palace</b>, <b>Shed</b>, <b>Karma</b> or <b>Idiot</b>. Same game, dealt by skeletons. Just mind the house rules.</p>
   </div>
 </section>
 <section class="sec" style="--glow:#22b9a5;--hi:var(--gold2)" aria-labelledby="magic">
