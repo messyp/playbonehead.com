@@ -17,10 +17,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bonehead.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 <style>
-@font-face{font-family:"Pixelify Sans";font-weight:400 700;font-display:swap;src:url(assets/fonts/pixelify-sans.woff2) format("woff2")}
+/* The game's own lettering (tools/font.py). One weight, declared for all of them so nothing is faked bold.
+   Its em is ten game pixels, so the display sizes below are whole multiples of 10px and every pixel stays square. */
+@font-face{font-family:"Bonehead Pixel";font-weight:100 900;font-display:block;src:url(assets/fonts/bonehead.woff2) format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible.woff2) format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-bold.woff2) format("woff2")}
 
@@ -30,7 +32,7 @@
   --bone0:#fff8ea; --bone1:#f1e5ca; --bone2:#d6c59f;
   --gold1:#ffd45e; --gold2:#f59e2e; --gold3:#b95a1e; --red1:#ff5264;
   --void-a:#86175a; --void-b:#4a0c42; --void-c:#1f0620;
-  --display:"Pixelify Sans","Courier New",monospace;
+  --display:"Bonehead Pixel","Courier New",monospace;
   --body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
   --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px));
   color-scheme:dark;
@@ -54,8 +56,8 @@ h1,p{margin:0}
 .stack{position:relative;z-index:2;display:grid;justify-items:center;gap:clamp(20px,3.2vh,30px);text-align:center;width:100%;max-width:720px}
 h1{width:100%;display:grid;justify-items:center}
 .wordmark{width:min(708px,100%);height:auto;filter:drop-shadow(0 10px 0 rgb(7 6 13 / .28))}
-.tag{max-width:24ch;font:600 clamp(22px,3.1vw,32px)/1.15 var(--display);color:var(--bone0);letter-spacing:.01em;text-wrap:balance;text-shadow:0 3px 0 var(--ink0)}
-.sub{max-width:480px;font:500 clamp(18px,1.7vw,22px)/1.4 var(--display);color:var(--bone1);letter-spacing:.015em;text-wrap:balance;text-shadow:0 2px 0 var(--ink0)}
+.tag{max-width:24ch;font:400 20px/1.2 var(--display);font-size:round(down,clamp(20px,2.4vw,30px),10px);color:var(--bone0);text-wrap:balance;text-shadow:0 .1em 0 var(--ink0)}
+.sub{max-width:480px;font:400 20px/1.5 var(--display);color:var(--bone1);text-wrap:balance;text-shadow:0 2px 0 var(--ink0)}
 
 .cards{position:absolute;inset:0;z-index:1;pointer-events:none}
 .card{position:absolute;left:calc(50% + var(--x) * 50%);top:calc(50% + var(--y) * 50%);width:calc(41px * var(--s) * var(--k,1));height:auto;
@@ -79,7 +81,7 @@ h1{width:100%;display:grid;justify-items:center}
 .screen{position:relative;max-width:1100px;margin-inline:auto}
 .film video{display:block;width:100%;height:auto;background:var(--gold1);border-radius:10px;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:0 16px 3px;height:50px;cursor:pointer;
-  font:700 19px/1 var(--display);letter-spacing:.03em;color:var(--ink0);background:linear-gradient(var(--gold1),var(--gold2));
+  font:400 20px/1 var(--display);color:var(--ink0);background:linear-gradient(var(--gold1),var(--gold2));
   border:3px solid var(--ink0);border-radius:6px;box-shadow:0 5px 0 var(--ink0),inset 0 -4px 0 var(--gold3)}
 .btn:hover{filter:brightness(1.07)}
 .btn:active{translate:0 4px;box-shadow:0 1px 0 var(--ink0),inset 0 -4px 0 var(--gold3)}
@@ -95,7 +97,7 @@ h1{width:100%;display:grid;justify-items:center}
 @media (max-width:700px){
   .film{padding-bottom:104px}
   .knobs{right:4px;bottom:-60px}
-  .btn{height:46px;font-size:17px;padding-inline:13px}
+  .btn{height:46px;font-size:20px;padding-inline:12px}
   .play{width:72px;height:66px;padding:0 0 4px 5px}
   .play svg{width:27px;height:27px}
 }
@@ -106,10 +108,11 @@ h1{width:100%;display:grid;justify-items:center}
 .sec::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(70% 60% at 50% 45%,color-mix(in srgb,var(--glow) 24%,transparent),transparent 72%)}
 .wrap{max-width:1100px;margin-inline:auto}
-.cap{margin:0 auto clamp(18px,2.4vw,26px);text-align:center;font:700 clamp(34px,5.4vw,64px)/1.02 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--bone0);text-wrap:balance;
-  text-shadow:3px 0 var(--ink0),-3px 0 var(--ink0),0 3px var(--ink0),0 -3px var(--ink0),3px 3px var(--ink0),-3px 3px var(--ink0),3px -3px var(--ink0),-3px -3px var(--ink0),0 9px 0 var(--ink0)}
+.cap{margin:0 auto clamp(18px,2.4vw,26px);text-align:center;font:400 40px/1.1 var(--display);font-size:round(down,clamp(40px,4.6vw,60px),10px);text-transform:uppercase;color:var(--bone0);text-wrap:balance;
+  /* one game pixel (.1em) of ink all round, as the game outlines its own lettering, and a drop of two more */
+  text-shadow:.1em 0 var(--ink0),-.1em 0 var(--ink0),0 .1em var(--ink0),0 -.1em var(--ink0),.1em .1em var(--ink0),-.1em .1em var(--ink0),.1em -.1em var(--ink0),-.1em -.1em var(--ink0),0 .3em 0 var(--ink0)}
 .cap em{display:block;font-style:normal;color:var(--hi)}
-.lede{max-width:44ch;margin:0 auto clamp(34px,4.6vw,56px);text-align:center;font:500 clamp(18px,1.7vw,21px)/1.45 var(--display);color:var(--bone1);text-wrap:balance;text-shadow:0 2px 0 var(--ink0)}
+.lede{max-width:44ch;margin:0 auto clamp(34px,4.6vw,56px);text-align:center;font:400 20px/1.5 var(--display);color:var(--bone1);text-wrap:balance;text-shadow:0 2px 0 var(--ink0)}
 .panel{background:var(--ink2);border:3px solid var(--ink0);border-radius:8px;box-shadow:0 6px 0 var(--ink0),inset 0 2px 0 rgb(255 255 255 / .07)}
 .js .reveal{opacity:0;translate:0 30px;transition:opacity .6s ease var(--dl,0s),translate .75s cubic-bezier(.2,.8,.2,1) var(--dl,0s)}
 .js .reveal.in{opacity:1;translate:0 0}
@@ -117,11 +120,11 @@ h1{width:100%;display:grid;justify-items:center}
 /* How it plays: three steps, three panels */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
 .step{position:relative;display:grid;align-content:start;justify-items:center;gap:10px;padding:26px 22px 26px;text-align:center}
-.step .n{position:absolute;top:-17px;left:50%;translate:-50% 0;display:grid;place-items:center;width:38px;height:38px;font:700 20px/1 var(--display);color:var(--ink0);
+.step .n{position:absolute;top:-17px;left:50%;translate:-50% 0;display:grid;place-items:center;width:38px;height:38px;font:400 20px/1 var(--display);color:var(--ink0);
   background:linear-gradient(var(--gold1),var(--gold2));border:3px solid var(--ink0);border-radius:6px;box-shadow:0 4px 0 var(--ink0),inset 0 -3px 0 var(--gold3)}
 .art{position:relative;height:150px;width:100%;display:grid;place-items:center;margin-bottom:6px}
 .art img{position:absolute;width:82px;height:auto;filter:drop-shadow(5px 7px 0 rgb(7 6 13 / .5))}
-.step h3{margin:0;font:700 clamp(22px,2.2vw,27px)/1.1 var(--display);color:var(--bone0);text-transform:uppercase;letter-spacing:.02em}
+.step h3{margin:0;font:400 20px/1.1 var(--display);font-size:round(down,clamp(20px,2.2vw,30px),10px);color:var(--bone0);text-transform:uppercase}
 .step p{color:var(--bone2);font-size:17px;max-width:30ch}
 
 /* The magic cards: a hand of four, each with a foil sweep when you reach for it */
@@ -133,7 +136,7 @@ h1{width:100%;display:grid;justify-items:center}
   background:linear-gradient(115deg,transparent 38%,rgb(255 255 255 / .6) 46%,rgb(255 255 255 / .15) 50%,transparent 58%) 160% 0/300% 100% no-repeat}
 .magic:hover .lift{rotate:0deg;translate:0 calc(var(--y) - 16px)}
 .magic:hover .gloss{transition:background-position .8s ease;background-position:-60% 0}
-.magic b{font:700 clamp(21px,2vw,25px)/1 var(--display);color:var(--c);letter-spacing:.05em;text-shadow:0 3px 0 var(--ink0)}
+.magic b{font:400 20px/1 var(--display);font-size:round(down,clamp(20px,2.2vw,30px),10px);color:var(--c);text-shadow:0 .1em 0 var(--ink0)}
 .magic p{color:var(--bone2);font-size:16.5px;max-width:24ch;margin-top:-6px}
 
 /* Three reasons to come back */
@@ -142,12 +145,12 @@ h1{width:100%;display:grid;justify-items:center}
 .way img{width:100%;height:auto;border-radius:5px}
 .way p{padding-inline:10px;color:var(--bone2);font-size:17px}
 .plus{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:clamp(18px,2.4vw,28px);padding:20px 24px}
-.stamp{font:700 17px/1 var(--display);letter-spacing:.06em;color:var(--ink0);background:linear-gradient(var(--gold1),var(--gold2));padding:8px 11px 7px;border:3px solid var(--ink0);border-radius:5px;box-shadow:0 3px 0 var(--ink0);rotate:-2deg}
+.stamp{font:400 20px/1 var(--display);color:var(--ink0);background:linear-gradient(var(--gold1),var(--gold2));padding:8px 11px 7px;border:3px solid var(--ink0);border-radius:5px;box-shadow:0 3px 0 var(--ink0);rotate:-2deg}
 .plus p{flex:1 1 380px;color:var(--bone1);font-size:17px}
 
 /* The small print that sells, and the last word */
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;list-style:none;margin:0 auto;padding:0;max-width:1100px}
-.facts li{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;font:600 18px/1 var(--display);color:var(--bone0)}
+.facts li{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;font:400 20px/1 var(--display);color:var(--bone0)}
 .facts img{width:20px;height:auto}
 .end{padding-bottom:clamp(72px,12vh,130px);text-align:center}
 .end .skull{width:120px;height:auto;margin:clamp(56px,8vh,90px) auto 22px;filter:drop-shadow(0 10px 0 rgb(7 6 13 / .4));animation:bob 2.6s ease-in-out infinite alternate}

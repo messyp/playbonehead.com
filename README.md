@@ -14,6 +14,7 @@ Pre-launch: the page has no App Store badge, and only its link-preview descripti
 - `assets/bonehead-promo.mp4` and `.jpg`: the 16:9 promo film and its still, muted until someone turns the sound on. Browsers keep them for four hours, so after replacing either, raise the `?v=` on both in `index.html`. Made from `~/dev/media/bonehead/promo/bonehead-promo.mp4` (the film is `dev/films/promo` in the Bonehead repo; what to run is in its `appstore/videos.md`). Its end card already says "Available on iPhone and iPad"; Paul chose to put it up before release.
 - `assets/favicon.png`, `assets/apple-touch-icon.png`: the game's icon.
 - `assets/beautiful-distraction.png`: the studio badge, as on the other sites.
-- `assets/fonts`: Pixelify Sans and Atkinson Hyperlegible (the dev pages' fonts), under the SIL Open Font License 1.1, self-hosted so the page loads nothing from third parties.
+- `assets/fonts/bonehead.woff2`: the game's own lettering as a web font, for every heading, button and line of display text. The game has no font file (it draws each letter from the bitmaps in `FONT`, `dist/js/core/font.js` in the Bonehead repo), so `tools/font.py` traces those bitmaps into outlines, pixel for pixel; rerun it with `uv run --with fonttools --with brotli python3 tools/font.py` if the game's letters change. Its em is ten game pixels, so keep display sizes to whole multiples of 10px or the pixels stop being square.
+- `assets/fonts/atkinson-hyperlegible*.woff2`: the body text (the small print under the headings), under the SIL Open Font License 1.1, self-hosted so the page loads nothing from third parties. Pixel lettering is hard going for whole paragraphs, so this stays.
 
 Local preview: the `playbonehead` entry in `~/dev/.claude/launch.json` (port 8137).
